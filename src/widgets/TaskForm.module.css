@@ -1,0 +1,95 @@
+.form {
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--well);
+  transition: border-color 0.2s;
+}
+
+.form:focus-within {
+  border-color: var(--tiffany);
+}
+
+.form[data-mode='edit'] {
+  margin: 6px 0;
+}
+
+.main {
+  display: flex;
+  gap: 6px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.title::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.title:focus-visible {
+  outline-width: 1.5px;
+  outline-offset: -1.5px;
+}
+
+.add {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--tiffany);
+  color: var(--ink);
+  transition: background 0.2s, transform 0.2s var(--ease);
+}
+
+.add:hover {
+  background: #82b8c3;
+}
+
+.add:active {
+  transform: scale(0.92);
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.options input,
+.options select {
+  min-width: 0;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card-top);
+  font-size: 13px;
+}
+
+.options select:disabled {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.buttons button {
+  height: 32px;
+}

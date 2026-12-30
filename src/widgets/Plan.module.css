@@ -1,0 +1,89 @@
+/* The rest of the dashboard sets the height, and a long list scrolls inside. */
+.plan {
+  contain: size;
+}
+
+.scroll {
+  flex: 1;
+  min-height: 0;
+  margin: 12px -10px 0 0;
+  padding: 0 10px 0 4px;
+  margin-left: -4px;
+  overflow-y: auto;
+  scrollbar-color: var(--dark-blue) transparent;
+  scrollbar-width: thin;
+}
+
+.section {
+  padding: 4px 0 10px;
+  border-radius: 12px;
+}
+
+.section h3 {
+  padding: 4px 0;
+  color: var(--text-muted);
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.section[data-accepts] h3 {
+  color: var(--ivory);
+}
+
+.empty {
+  padding: 4px 0 4px;
+  color: #8295a0;
+  font-size: 13px;
+}
+
+.section li {
+  position: relative;
+}
+
+.section li[data-dragging] {
+  opacity: 0.35;
+}
+
+.section li[data-drop]::before,
+.dropEnd {
+  content: '';
+  display: block;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--tiffany);
+}
+
+.section li[data-drop]::before {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+}
+
+.dropEnd {
+  margin-top: -2px;
+}
+
+.undo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 6px 6px 6px 14px;
+  border: 1px solid rgb(106 164 176 / 0.45);
+  border-radius: 14px;
+  background: var(--track);
+  font-size: 13px;
+}
+
+.undo p {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.undo button {
+  height: 30px;
+}

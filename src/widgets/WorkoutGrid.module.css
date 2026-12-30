@@ -1,0 +1,121 @@
+.plot {
+  --names: 32px;
+  --months: 18px;
+  --gap: 2px;
+  position: relative;
+}
+
+.months,
+.row {
+  display: grid;
+  grid-template-columns: var(--names) repeat(53, minmax(0, 1fr));
+}
+
+.months {
+  height: var(--months);
+  overflow: hidden;
+  color: var(--text-muted);
+  font: 11px var(--font-mono);
+}
+
+.months span {
+  grid-row: 1;
+  white-space: nowrap;
+}
+
+.row > span {
+  display: grid;
+  min-width: 0;
+}
+
+.dayName {
+  align-content: center;
+  color: var(--text-muted);
+  font: 10px/1 var(--font-mono);
+  /* Labels must not make a row taller than its cells. */
+  height: 0;
+  min-height: 100%;
+}
+
+/* The gap is inside the button, so there is no dead space between days. */
+.row .day {
+  aspect-ratio: 1;
+  width: 100%;
+  border: calc(var(--gap) / 2) solid transparent;
+  background-clip: padding-box;
+}
+
+.day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 25%;
+  background-color: #24394f;
+}
+
+.day svg {
+  width: 82%;
+  fill: none;
+  stroke: #06251a;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.9;
+}
+
+.day[data-logged] {
+  background-color: var(--done-day);
+}
+
+.day[aria-current] {
+  z-index: 1;
+  box-shadow: 0 0 0 1.5px var(--ivory);
+}
+
+.row .day:hover,
+.day[data-pinned] {
+  z-index: 2;
+  box-shadow: 0 0 0 1.5px var(--tiffany);
+}
+
+.row .day:focus-visible {
+  z-index: 3;
+  outline-offset: 1px;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 5;
+  padding: 7px 11px;
+  border: 1px solid rgb(106 164 176 / 0.5);
+  border-radius: 10px;
+  background: var(--well);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.4);
+  font-size: 12px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.tooltip strong {
+  display: block;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 12px 0 0 32px;
+  color: var(--text-muted);
+  font: 11px var(--font-mono);
+}
+
+.legend .day {
+  width: 12px;
+  height: 12px;
+}
+
+.legend .day + .day,
+.legend .day:not(:first-child) {
+  margin-left: 12px;
+}

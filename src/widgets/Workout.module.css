@@ -1,0 +1,29 @@
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.stats {
+  display: flex;
+  gap: clamp(20px, 2.6vw, 44px);
+}
+
+.stats dt {
+  color: var(--text-muted);
+  font: 11px var(--font-mono);
+}
+
+.stats dd {
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.stats strong {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+}
