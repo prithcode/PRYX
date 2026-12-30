@@ -1,0 +1,157 @@
+:root {
+  /* Ocean Threads */
+  --dark-blue: #2b4560;
+  --midnight: #2f6d80;
+  --tiffany: #6aa4b0;
+  --ivory: #e1e7e0;
+
+  /* Deeper navies derived from --dark-blue */
+  --page: #09131e;
+  --card-top: #182b3f;
+  --card-bottom: #0e1c2b;
+  --well: #0b1724;
+  --track: #263c53;
+  --ink: #0a1521;
+
+  --text: var(--ivory);
+  --text-muted: #a9b7ba;
+  --line: rgb(106 164 176 / 0.2);
+
+  /* Completed workout days only */
+  --done-day: #4cc38a;
+
+  --font-display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+  --font-body: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 620px at 12% -12%, rgb(47 109 128 / 0.5), transparent 70%),
+    radial-gradient(900px 700px at 100% 0%, rgb(43 69 96 / 0.35), transparent 70%),
+    var(--page);
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p, ul, dl, dd {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+button, input, select {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ivory);
+  outline-offset: 2px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid rgb(106 164 176 / 0.45);
+  border-radius: 999px;
+  background: var(--well);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s var(--ease);
+}
+
+.button:hover:not(:disabled) {
+  border-color: var(--tiffany);
+  background: var(--track);
+}
+
+.button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.button:disabled {
+  border-color: var(--line);
+  color: #74868f;
+}
+
+.button.primary {
+  border-color: transparent;
+  background: var(--tiffany);
+  box-shadow: 0 4px 18px rgb(106 164 176 / 0.28);
+  color: var(--ink);
+}
+
+.button.primary:hover:not(:disabled) {
+  background: #82b8c3;
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  transition: background 0.2s, color 0.2s;
+}
+
+.icon-button:hover {
+  background: var(--track);
+  color: var(--ivory);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
