@@ -1,0 +1,28 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr);
+  grid-template-areas:
+    'hero water plan'
+    'day water plan'
+    'workout workout plan';
+  grid-template-rows: 1fr auto auto;
+  gap: 14px;
+}
+
+.cell {
+  display: grid;
+  min-width: 0;
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+.cell:nth-child(2) { animation-delay: 50ms; }
+.cell:nth-child(3) { animation-delay: 100ms; }
+.cell:nth-child(4) { animation-delay: 150ms; }
+.cell:nth-child(5) { animation-delay: 200ms; }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

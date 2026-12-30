@@ -1,0 +1,136 @@
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14px 58px 15px minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 6px;
+  padding: 8px 0;
+}
+
+.grip {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 24px;
+  margin-left: -4px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #7f949e;
+  cursor: grab;
+}
+
+.grip:hover {
+  color: var(--ivory);
+}
+
+.time {
+  color: var(--text-muted);
+  font: 11px/24px var(--font-mono);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* A dot on a line that joins the rows of a section. */
+.rail {
+  position: relative;
+  align-self: stretch;
+}
+
+.rail::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  left: 7px;
+  width: 1px;
+  background: var(--track);
+}
+
+.rail::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 3px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--tiffany);
+  border-radius: 50%;
+  background: var(--card-bottom);
+}
+
+.row[data-done] .rail::after {
+  background: var(--tiffany);
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.row[data-done] .title {
+  color: #8d9ea5;
+  text-decoration: line-through;
+}
+
+/* Edit and delete sit over the end of the title and show on hover or focus. */
+.tools {
+  position: absolute;
+  top: 6px;
+  right: 30px;
+  display: flex;
+  border-radius: 9px;
+  background: #15273a;
+  box-shadow: -8px 0 10px #15273a;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.row:hover .tools,
+.row:focus-within .tools {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .row {
+    grid-template-columns: 14px 58px 15px minmax(0, 1fr) 82px;
+    justify-items: start;
+  }
+
+  .tools {
+    opacity: 1;
+  }
+
+  .check {
+    justify-self: end;
+  }
+}
+
+.check {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1.5px solid var(--tiffany);
+  border-radius: 50%;
+  background: transparent;
+  color: transparent;
+  transition: background 0.2s, transform 0.2s var(--ease);
+}
+
+.check:hover {
+  background: var(--track);
+}
+
+.check:active {
+  transform: scale(0.88);
+}
+
+.check[aria-checked='true'] {
+  background: var(--tiffany);
+  color: var(--ink);
+}
